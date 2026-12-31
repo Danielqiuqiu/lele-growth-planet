@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f4f1" />
+    <meta
+      name="description"
+      content="乐乐的成长星球，记录每天的学习、兴趣和好习惯。"
+    />
+    <title>乐乐的成长星球</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <div class="app-shell">
+      <aside class="sidebar glass-panel">
+        <a class="brand" href="#home" aria-label="乐乐的成长星球首页">
+          <span class="brand-mark">✦</span>
+          <span class="brand-copy">
+            <strong>乐乐的</strong>
+            <small>成长星球</small>
+          </span>
+        </a>
+
+        <div class="side-label">我的小天地</div>
+        <nav class="main-nav" aria-label="主导航">
+          <a class="nav-link active" href="#home" data-nav="home">
+            <span class="nav-icon">⌂</span><span>成长首页</span>
+          </a>
+          <a class="nav-link" href="#study" data-nav="study">
+            <span class="nav-icon">✎</span><span>学习计划</span>
+          </a>
+          <a class="nav-link" href="#interests" data-nav="interests">
+            <span class="nav-icon">✿</span><span>兴趣培养</span>
+          </a>
+          <a class="nav-link" href="#habits" data-nav="habits">
+            <span class="nav-icon">♡</span><span>习惯星球</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="side-quote">
+          <span class="quote-star">✦</span>
+          <p>每天进步一点点，<br />就是很棒的成长。</p>
+          <span class="quote-caption">今天也为你加油！</span>
+        </div>
+        <div class="profile-chip glass-inset">
+          <img src="./assets/lele-portrait.jpg" alt="" />
+          <span><strong>乐乐</strong><small>勇敢探索中</small></span>
+          <span class="profile-sparkle">✦</span>
+        </div>
+      </aside>
+
+      <main id="home" class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand">
+            <span class="brand-mark">✦</span>
+            <strong>乐乐的成长星球</strong>
+          </div>
+          <div class="date-pill glass-inset">
+            <span class="date-sun">☼</span>
+            <span id="today-date">今天，准备好出发了吗？</span>
+          </div>
+          <div class="topbar-note"><span class="online-dot"></span>专属成长空间</div>
+        </header>
+
+        <section class="welcome-card" aria-labelledby="welcome-title">
+          <div class="welcome-copy">
+            <span class="eyebrow"><span class="eyebrow-star">✦</span> LITTLE STEPS, BIG DREAMS</span>
+            <h1 id="welcome-title">嗨，乐乐！<br /><span>今天也闪闪发光吧。</span></h1>
+            <p>把每个小目标变成一次冒险，<br class="desktop-break" />你已经在悄悄变得更厉害啦。</p>
+            <a class="primary-button" href="#study">开启今天的任务 <span>↗</span></a>
+          </div>
+          <div class="welcome-art">
+            <div class="sun-orbit orbit-one"></div>
+            <div class="sun-orbit orbit-two"></div>
+            <span class="floating-star star-a">✦</span>
+            <span class="floating-star star-b">✧</span>
+            <span class="floating-star star-c">✦</span>
+            <div class="photo-frame">
+              <img src="./assets/lele-portrait.jpg" alt="乐乐开心的笑脸" />
+            </div>
+            <div class="photo-caption glass-panel"><span>☀</span> 乐乐的每一天</div>
+            <div class="hello-bubble glass-panel">今天也要开心呀！ <span>☺</span></div>
+          </div>
+          <div class="welcome-bottom"><span>✦</span> 每一次努力都值得被看见</div>
+        </section>
+
+        <section class="progress-row" aria-label="今日成长进度">
+          <article class="summary-card glass-panel">
+            <div class="summary-icon lavender">✎</div>
+            <div class="summary-copy">
+              <span>学习小任务</span>
+              <strong><b id="study-done">0</b><small> / <span id="study-total">0</span> 完成</small></strong>
+            </div>
+            <div class="summary-art">↗</div>
+          </article>
+          <article class="summary-card glass-panel">
+            <div class="summary-icon peach">✿</div>
+            <div class="summary-copy">
+              <span>兴趣探索</span>
+              <strong><b id="interest-count">0</b><small> 次新发现</small></strong>
+            </div>
+            <div class="summary-art">✧</div>
+          </article>
+          <article class="summary-card glass-panel">
+            <div class="summary-icon mint">♡</div>
+            <div class="summary-copy">
+              <span>连续打卡</span>
+              <strong><b id="streak-count">0</b><small> 天</small></strong>
+            </div>
+            <div class="summary-art">☼</div>
+          </article>
+        </section>
+
+        <section id="study" class="content-section study-section">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">A LITTLE LEARNING</span>
+              <h2>今天的学习计划 <span class="heading-sparkle">✦</span></h2>
+              <p>完成一个，就点亮一颗小星星。</p>
+            </div>
+            <button class="soft-button" id="add-task-button" type="button"><span>＋</span> 添加任务</button>
+          </div>
+          <form id="task-form" class="task-form glass-panel" hidden>
+            <label class="visually-hidden" for="task-input">新任务</label>
+            <input id="task-input" maxlength="60" placeholder="写下一个小目标，比如：练习口算 10 分钟" required />
+            <button class="primary-button" type="submit">加入计划</button>
+            <button class="icon-button" id="cancel-task-button" type="button" aria-label="取消">×</button>
+          </form>
+          <div class="study-layout">
+            <div id="task-list" class="task-list glass-panel" aria-live="polite"></div>
+            <aside class="study-note glass-panel">
+              <div class="note-art"><span class="note-sun">☼</span><span class="note-pencil">✎</span><span class="note-star">✦</span></div>
+              <span class="note-label">小小提醒</span>
+              <h3>认真完成，<br />也记得休息哦。</h3>
+              <p>专心一会儿，再起来动一动，脑袋会更清醒！</p>
+              <div class="note-footer"><span>✧</span> 你已经做得很好啦</div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="interests" class="content-section">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">FOLLOW YOUR CURIOSITY</span>
+              <h2>兴趣探索所 <span class="heading-sparkle">✦</span></h2>
+              <p>喜欢的事情，坚持做就会长出超能力。</p>
+            </div>
+            <span class="section-side-note"><span>✧</span> 找到喜欢的事</span>
+          </div>
+          <div class="interest-grid">
+            <article class="interest-card interest-go">
+              <div class="interest-top"><span class="interest-emoji">⚫</span><span class="interest-tag">动脑挑战</span></div>
+              <h3>围棋小棋手</h3><p>落下一颗棋子，发现新的可能。</p>
+              <div class="interest-bottom"><span><b data-interest-total="go">0</b> 次探索</span><button type="button" data-interest="go">记一次 <span>＋</span></button></div>
+            </article>
+            <article class="interest-card interest-blocks">
+              <div class="interest-top"><span class="interest-emoji">▦</span><span class="interest-tag">创意搭建</span></div>
+              <h3>积木建造师</h3><p>让脑海里的奇思妙想变成作品。</p>
+              <div class="interest-bottom"><span><b data-interest-total="blocks">0</b> 次探索</span><button type="button" data-interest="blocks">记一次 <span>＋</span></button></div>
+            </article>
+            <article class="interest-card interest-reading">
+              <div class="interest-top"><span class="interest-emoji">▤</span><span class="interest-tag">想象旅行</span></div>
+              <h3>故事收藏家</h3><p>翻开书页，去认识更大的世界。</p>
+              <div class="interest-bottom"><span><b data-interest-total="reading">0</b> 次探索</span><button type="button" data-interest="reading">记一次 <span>＋</span></button></div>
+            </article>
+            <article class="interest-card interest-basketball">
+              <div class="interest-top"><span class="interest-emoji">🏀</span><span class="interest-tag">活力运动</span></div>
+              <h3>篮球小健将</h3><p>跑起来、跳起来，活力满满！</p>
+              <div class="interest-bottom"><span><b data-interest-total="basketball">0</b> 次探索</span><button type="button" data-interest="basketball">记一次 <span>＋</span></button></div>
+            </article>
+          </div>
+          <div class="project-banner glass-panel">
+            <img src="./assets/rocket-project.jpg" alt="乐乐亲手制作的火箭模型" />
+            <div><span class="section-kicker">MADE WITH IMAGINATION</span><h3>每个灵感，都能飞得很远。</h3><p>继续搭建、尝试、发现属于你的新点子。</p></div>
+            <span class="banner-rocket">✦</span>
+          </div>
+        </section>
+
+        <section id="habits" class="content-section habits-section">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">TINY HABITS, HAPPY DAYS</span>
+              <h2>好习惯养成中 <span class="heading-sparkle">✦</span></h2>
+              <p>今天也照顾好自己，给未来的你充充电。</p>
+            </div>
+            <span class="streak-badge">☼ <b id="habit-progress-label">0 / 2</b> 今日完成</span>
+          </div>
+          <div class="habit-layout">
+            <div class="habit-list glass-panel">
+              <label class="habit-item">
+                <input type="checkbox" data-habit="reading" />
+                <span class="habit-check" aria-hidden="true">✓</span>
+                <span class="habit-emoji">📖</span>
+                <span class="habit-copy"><strong>睡前阅读</strong><small>读一会儿喜欢的书，让想象力出发</small></span>
+                <span class="habit-time">20 分钟</span>
+              </label>
+              <label class="habit-item">
+                <input type="checkbox" data-habit="routine" />
+                <span class="habit-check" aria-hidden="true">✓</span>
+                <span class="habit-emoji">🌙</span>
+                <span class="habit-copy"><strong>早睡早起</strong><small>晚上按时休息，早晨精神满满</small></span>
+                <span class="habit-time">每天</span>
+              </label>
+              <div class="habit-cheer"><span>✦</span> 做到了就给自己一个大大的赞！</div>
+            </div>
+            <aside class="streak-card">
+              <div class="streak-sky"><span class="streak-moon">☾</span><span class="streak-star one">✦</span><span class="streak-star two">✧</span><span class="streak-star three">·</span></div>
+              <span class="streak-caption">我的坚持记录</span>
+              <div class="streak-number"><b id="streak-large">0</b><span>天</span></div>
+              <p>每一天的小坚持，<br />都会变成闪闪的星星。</p>
+              <div class="streak-dots" id="streak-dots" aria-label="最近七天完成情况"></div>
+              <div class="streak-days"><span>近 7 天</span><span>继续加油 <b>✦</b></span></div>
+            </aside>
+          </div>
+        </section>
+
+        <footer class="page-footer"><span>✦</span> 乐乐的成长星球 <span class="footer-dot">·</span> 每一点进步，都值得庆祝。</footer>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
