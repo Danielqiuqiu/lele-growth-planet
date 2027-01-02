@@ -19,7 +19,7 @@
     <div class="ambient ambient-two" aria-hidden="true"></div>
     <div class="app-shell">
       <aside class="sidebar glass-panel">
-        <a class="brand" href="#home" aria-label="乐乐的成长星球首页">
+        <a class="brand" href="#home" data-nav="home" aria-label="乐乐的成长星球首页">
           <span class="brand-mark">✦</span>
           <span class="brand-copy">
             <strong>乐乐的</strong>
@@ -62,8 +62,9 @@
         </div>
       </aside>
 
-      <main id="home" class="main-content">
+      <main id="workspace-main" class="main-content">
         <header class="topbar">
+          <h1 class="page-title" id="workspace-title">成长总览</h1>
           <div class="mobile-brand">
             <span class="brand-mark">✦</span>
             <strong>乐乐的成长星球</strong>
@@ -77,13 +78,18 @@
             <button class="admin-toggle" id="admin-toggle" type="button">家长管理</button>
           </div>
         </header>
+        <div class="private-data-notice" id="private-data-notice" hidden role="status" aria-live="polite">
+          <span id="private-data-message"></span>
+          <button class="soft-button" id="retry-cloud-migration" type="button" hidden>重试云端同步</button>
+        </div>
 
+        <section id="home-view" class="page-view" data-page="home">
         <section class="welcome-card" aria-labelledby="welcome-title">
           <div class="welcome-copy">
             <span class="eyebrow"><span class="eyebrow-star">✦</span> LITTLE STEPS, BIG DREAMS</span>
             <h1 id="welcome-title">嗨，乐乐！<br /><span>今天也闪闪发光吧。</span></h1>
             <p>把每个小目标变成一次冒险，<br class="desktop-break" />你已经在悄悄变得更厉害啦。</p>
-            <a class="primary-button" href="#study">开启今天的任务 <span>↗</span></a>
+            <a class="primary-button" href="#study" data-nav="study">开启今天的任务 <span>↗</span></a>
           </div>
           <div class="welcome-art">
             <div class="sun-orbit orbit-one"></div>
@@ -126,35 +132,27 @@
             <div class="summary-art">☼</div>
           </article>
         </section>
+        </section>
 
-        <section id="study" class="content-section study-section">
+        <section id="study" class="content-section study-section page-view" data-page="study" hidden>
           <div class="section-heading">
             <div>
               <span class="section-kicker">A LITTLE LEARNING</span>
               <h2>今天的学习计划 <span class="heading-sparkle">✦</span></h2>
               <p>完成一个，就点亮一颗小星星。</p>
             </div>
-            <button class="soft-button" id="add-task-button" type="button"><span>＋</span> 添加任务</button>
           </div>
-          <form id="task-form" class="task-form glass-panel" hidden>
-            <label class="visually-hidden" for="task-input">新任务</label>
-            <input id="task-input" maxlength="60" placeholder="写下一个小目标，比如：练习口算 10 分钟" required />
-            <button class="primary-button" type="submit">加入计划</button>
-            <button class="icon-button" id="cancel-task-button" type="button" aria-label="取消">×</button>
-          </form>
-          <div class="study-layout">
-            <div id="task-list" class="task-list glass-panel" aria-live="polite"></div>
-            <aside class="study-note glass-panel">
-              <div class="note-art"><span class="note-sun">☼</span><span class="note-pencil">✎</span><span class="note-star">✦</span></div>
-              <span class="note-label">小小提醒</span>
-              <h3>认真完成，<br />也记得休息哦。</h3>
-              <p>专心一会儿，再起来动一动，脑袋会更清醒！</p>
-              <div class="note-footer"><span>✧</span> 你已经做得很好啦</div>
-            </aside>
+          <div id="task-list" class="task-list glass-panel" aria-live="polite"></div>
+          <div class="study-note glass-panel">
+            <div class="note-art"><span class="note-sun">☼</span><span class="note-pencil">✎</span><span class="note-star">✦</span></div>
+            <span class="note-label">小小提醒</span>
+            <h3>认真完成，<br />也记得休息哦。</h3>
+            <p>专心一会儿，再起来动一动，脑袋会更清醒！</p>
+            <div class="note-footer"><span>✧</span> 你已经做得很好啦</div>
           </div>
         </section>
 
-        <section id="interests" class="content-section">
+        <section id="interests" class="content-section page-view" data-page="interests" hidden>
           <div class="section-heading">
             <div>
               <span class="section-kicker">FOLLOW YOUR CURIOSITY</span>
@@ -167,22 +165,22 @@
             <article class="interest-card interest-go">
               <div class="interest-top"><span class="interest-emoji">⚫</span><span class="interest-tag">动脑挑战</span></div>
               <h3>围棋小棋手</h3><p>落下一颗棋子，发现新的可能。</p>
-              <div class="interest-bottom"><span><b data-interest-total="go">0</b> 次探索</span><button type="button" data-interest="go">记一次 <span>＋</span></button></div>
+              <div class="interest-bottom"><span><b data-interest-total="go">0</b> 次探索</span><span>策略与专注</span></div>
             </article>
             <article class="interest-card interest-blocks">
               <div class="interest-top"><span class="interest-emoji">▦</span><span class="interest-tag">创意搭建</span></div>
               <h3>积木建造师</h3><p>让脑海里的奇思妙想变成作品。</p>
-              <div class="interest-bottom"><span><b data-interest-total="blocks">0</b> 次探索</span><button type="button" data-interest="blocks">记一次 <span>＋</span></button></div>
+              <div class="interest-bottom"><span><b data-interest-total="blocks">0</b> 次探索</span><span>创意与搭建</span></div>
             </article>
             <article class="interest-card interest-reading">
               <div class="interest-top"><span class="interest-emoji">▤</span><span class="interest-tag">想象旅行</span></div>
               <h3>故事收藏家</h3><p>翻开书页，去认识更大的世界。</p>
-              <div class="interest-bottom"><span><b data-interest-total="reading">0</b> 次探索</span><button type="button" data-interest="reading">记一次 <span>＋</span></button></div>
+              <div class="interest-bottom"><span><b data-interest-total="reading">0</b> 次探索</span><span>阅读与想象</span></div>
             </article>
             <article class="interest-card interest-basketball">
               <div class="interest-top"><span class="interest-emoji">🏀</span><span class="interest-tag">活力运动</span></div>
               <h3>篮球小健将</h3><p>跑起来、跳起来，活力满满！</p>
-              <div class="interest-bottom"><span><b data-interest-total="basketball">0</b> 次探索</span><button type="button" data-interest="basketball">记一次 <span>＋</span></button></div>
+              <div class="interest-bottom"><span><b data-interest-total="basketball">0</b> 次探索</span><span>运动与活力</span></div>
             </article>
           </div>
           <div class="project-banner glass-panel">
@@ -192,7 +190,7 @@
           </div>
         </section>
 
-        <section id="habits" class="content-section habits-section">
+        <section id="habits" class="content-section habits-section page-view" data-page="habits" hidden>
           <div class="section-heading">
             <div>
               <span class="section-kicker">TINY HABITS, HAPPY DAYS</span>
@@ -201,23 +199,12 @@
             </div>
             <span class="streak-badge">☼ <b id="habit-progress-label">0 / 2</b> 今日完成</span>
           </div>
-          <div class="habit-layout">
-            <div class="habit-list glass-panel">
-              <label class="habit-item">
-                <input type="checkbox" data-habit="reading" />
-                <span class="habit-check" aria-hidden="true">✓</span>
-                <span class="habit-emoji">📖</span>
-                <span class="habit-copy"><strong>睡前阅读</strong><small>读一会儿喜欢的书，让想象力出发</small></span>
-                <span class="habit-time">20 分钟</span>
-              </label>
-              <label class="habit-item">
-                <input type="checkbox" data-habit="routine" />
-                <span class="habit-check" aria-hidden="true">✓</span>
-                <span class="habit-emoji">🌙</span>
-                <span class="habit-copy"><strong>早睡早起</strong><small>晚上按时休息，早晨精神满满</small></span>
-                <span class="habit-time">每天</span>
-              </label>
-              <div class="habit-cheer"><span>✦</span> 做到了就给自己一个大大的赞！</div>
+          <div class="habit-summary-layout">
+            <div class="habit-week glass-panel">
+              <span class="section-kicker">THE LAST SEVEN DAYS</span>
+              <h3>习惯星星图</h3>
+              <div id="habit-week-chart" class="week-chart" aria-label="近七天习惯完成统计"></div>
+              <p>每天坚持一点点，好习惯就会长大。</p>
             </div>
             <aside class="streak-card">
               <div class="streak-sky"><span class="streak-moon">☾</span><span class="streak-star one">✦</span><span class="streak-star two">✧</span><span class="streak-star three">·</span></div>
@@ -230,7 +217,7 @@
           </div>
         </section>
 
-        <section id="works" class="content-section archive-section">
+        <section id="works" class="content-section archive-section page-view" data-page="works" hidden>
           <div class="section-heading">
             <div>
               <span class="section-kicker">MADE BY LELE</span>
@@ -248,7 +235,7 @@
           <div id="works-grid" class="works-grid" aria-live="polite"></div>
         </section>
 
-        <section id="activities" class="content-section archive-section">
+        <section id="activities" class="content-section archive-section page-view" data-page="activities" hidden>
           <div class="section-heading">
             <div>
               <span class="section-kicker">LITTLE ADVENTURES</span>
@@ -260,74 +247,126 @@
           <div id="activities-list" class="activities-list" aria-live="polite"></div>
         </section>
 
-        <section class="admin-panel glass-panel" id="admin-panel" hidden aria-labelledby="admin-heading">
-          <div class="section-heading">
-            <div>
-              <span class="section-kicker">FAMILY ARCHIVE</span>
-              <h2 id="admin-heading">家长管理台</h2>
-              <p id="admin-status">登录后可管理公开展示的作品、活动和照片。</p>
-            </div>
-            <button class="soft-button" id="admin-close" type="button">收起</button>
-          </div>
-          <form class="admin-login-form" id="admin-login-form">
-            <label for="admin-email">家长邮箱</label>
-            <div class="admin-login-row">
-              <input id="admin-email" name="email" type="email" autocomplete="email" required placeholder="输入 Supabase 管理员邮箱" />
-              <button class="primary-button" type="submit">发送登录链接</button>
-              <button class="soft-button" id="admin-logout" type="button" hidden>退出登录</button>
-            </div>
-          </form>
-          <form class="archive-editor" id="archive-editor" hidden>
-            <input type="hidden" name="id" />
-            <div class="editor-heading">
-              <h3 id="editor-title">添加一份成长记录</h3>
-              <button class="soft-button" id="new-entry-button" type="button">新建档案</button>
-            </div>
-            <div class="editor-fields">
-              <label>档案类型
-                <select name="kind" required>
-                  <option value="work">作品</option>
-                  <option value="activity">活动</option>
-                </select>
-              </label>
-              <label>标题
-                <input name="title" maxlength="100" required placeholder="给这份回忆起个名字" />
-              </label>
-              <label>日期
-                <input name="date" type="date" required />
-              </label>
-              <label>结束日期（选填）
-                <input name="ends_on" type="date" />
-              </label>
-              <label>地点（选填）
-                <input name="location" maxlength="100" placeholder="例如：松雅湖小学" />
-              </label>
-              <label class="editor-wide">一句话介绍
-                <input name="subtitle" maxlength="180" placeholder="作品亮点或活动成绩" />
-              </label>
-              <label class="editor-wide">详细介绍
-                <textarea name="description" rows="4" maxlength="3000" placeholder="记录创作灵感、活动过程或想说的话"></textarea>
-              </label>
-              <label class="editor-wide">照片（最多 8 张，每张不超过 10 MB）
-                <input name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple />
-              </label>
-            </div>
-            <div class="editor-actions">
-              <button class="primary-button" type="submit">保存档案</button>
-              <button class="soft-button" id="cancel-edit-button" type="button">取消</button>
-              <button class="danger-button" id="delete-entry-button" type="button" hidden>删除档案</button>
-              <span id="editor-message" role="status" aria-live="polite"></span>
-            </div>
-          </form>
-          <div id="admin-import" class="admin-import" hidden>
-            <p>云端档案还是空的。导入页面上的国庆手绘和围棋活动照片，随后即可在线编辑。</p>
-            <button class="soft-button" id="import-seed-button" type="button">导入首批档案</button>
-          </div>
-          <div id="admin-record-list" class="admin-record-list" hidden></div>
-        </section>
-
         <footer class="page-footer"><span>✦</span> 乐乐的成长星球 <span class="footer-dot">·</span> 每一点进步，都值得庆祝。</footer>
       </main>
+      <aside class="context-panel glass-panel" aria-label="当前板块操作与成长分析">
+        <section class="context-view" data-context="home">
+          <div class="context-heading"><span class="context-mark">✦</span><div><span class="section-kicker">GROWTH SNAPSHOT</span><h2>成长小站</h2></div></div>
+          <p class="context-description">每一步努力都有记录，今天也一起加油。</p>
+          <div class="context-stat-card context-lavender"><span>今天完成任务</span><strong><b id="context-study-done">0</b><small> / <span id="context-study-total">0</span></small></strong><div class="mini-progress"><i id="task-progress-bar"></i></div></div>
+          <div class="context-stat-card context-peach"><span>今天点亮的习惯</span><strong><b id="context-habit-done">0</b><small> / 2 项</small></strong></div>
+          <div class="context-stat-card context-mint"><span>兴趣探索总次数</span><strong><b id="context-interest-total">0</b><small> 次</small></strong></div>
+          <div class="context-divider"></div>
+          <div class="context-subheading"><strong>最近的成长</strong><span>近 7 天</span></div>
+          <div id="home-week-chart" class="week-chart compact-chart" aria-label="最近七天成长统计"></div>
+          <p class="context-footnote" id="home-data-note">登录后保存到家庭云端</p>
+        </section>
+
+        <section class="context-view" data-context="study" hidden>
+          <div class="context-heading"><span class="context-mark">✎</span><div><span class="section-kicker">TODAY'S PLAN</span><h2>学习计划</h2></div></div>
+          <div class="context-stat-card context-lavender"><span>已完成</span><strong><b id="rail-study-done">0</b><small> / <span id="rail-study-total">0</span> 项</small></strong><div class="mini-progress"><i id="rail-task-progress-bar"></i></div></div>
+          <form id="task-form" class="rail-form">
+            <label for="task-input">添加一个小目标</label>
+            <input id="task-input" maxlength="60" placeholder="例如：练习口算 10 分钟" required />
+            <button class="primary-button" type="submit">＋ 加入今天的计划</button>
+          </form>
+          <div class="context-divider"></div>
+          <div class="context-subheading"><strong>七日完成趋势</strong><span>每日任务</span></div>
+          <div id="study-week-chart" class="week-chart compact-chart"></div>
+          <p class="context-footnote">任务会保留历史记录，打卡后在趋势中点亮。</p>
+        </section>
+
+        <section class="context-view" data-context="interests" hidden>
+          <div class="context-heading"><span class="context-mark">✿</span><div><span class="section-kicker">QUICK LOG</span><h2>记下新探索</h2></div></div>
+          <p class="context-description">完成一次喜欢的活动，就点亮一颗小星星。</p>
+          <div class="quick-interest-list">
+            <button type="button" data-interest="go"><span>⚫</span><span><strong>围棋练习</strong><small id="rail-interest-go">0 次记录</small></span><b>＋</b></button>
+            <button type="button" data-interest="blocks"><span>▦</span><span><strong>积木搭建</strong><small id="rail-interest-blocks">0 次记录</small></span><b>＋</b></button>
+            <button type="button" data-interest="reading"><span>▤</span><span><strong>阅读时光</strong><small id="rail-interest-reading">0 次记录</small></span><b>＋</b></button>
+            <button type="button" data-interest="basketball"><span>🏀</span><span><strong>篮球运动</strong><small id="rail-interest-basketball">0 次记录</small></span><b>＋</b></button>
+          </div>
+          <div class="context-divider"></div>
+          <div class="context-subheading"><strong>本周探索</strong><span>近 7 天</span></div>
+          <div id="interest-week-chart" class="week-chart compact-chart"></div>
+          <p class="context-footnote">旧的累计次数会保留为历史基数，不计入每日趋势。</p>
+        </section>
+
+        <section class="context-view" data-context="habits" hidden>
+          <div class="context-heading"><span class="context-mark">♡</span><div><span class="section-kicker">DAILY CHECK-IN</span><h2>今天的好习惯</h2></div></div>
+          <p class="context-description">完成后点亮今日星星，连续坚持也会被记住。</p>
+          <div class="habit-list glass-inset" id="habit-quick-list">
+            <label class="habit-item">
+              <input type="checkbox" data-habit="reading" />
+              <span class="habit-check" aria-hidden="true">✓</span>
+              <span class="habit-emoji">📖</span>
+              <span class="habit-copy"><strong>睡前阅读</strong><small>给想象力一点时间</small></span>
+            </label>
+            <label class="habit-item">
+              <input type="checkbox" data-habit="routine" />
+              <span class="habit-check" aria-hidden="true">✓</span>
+              <span class="habit-emoji">🌙</span>
+              <span class="habit-copy"><strong>早睡早起</strong><small>休息好，精神满满</small></span>
+            </label>
+          </div>
+          <div class="habit-cheer"><span>✦</span> 今天已完成 <b id="rail-habit-progress">0 / 2</b></div>
+          <div class="context-divider"></div>
+          <div class="context-subheading"><strong>连续打卡</strong><span>坚持就是进步</span></div>
+          <div class="context-streak"><strong><b id="rail-streak-count">0</b><small> 天</small></strong><span>小小坚持，闪闪发光</span></div>
+          <div id="rail-habit-week-chart" class="week-chart compact-chart"></div>
+        </section>
+
+        <section class="context-view" data-context="archives" hidden>
+          <section class="admin-panel" id="admin-panel" aria-labelledby="admin-heading">
+            <div class="context-heading"><span class="context-mark">✧</span><div><span class="section-kicker">FAMILY ARCHIVE</span><h2 id="admin-heading">档案管理</h2></div><button class="soft-button" id="admin-logout" type="button" hidden>退出登录</button></div>
+            <p id="admin-status" class="context-description">登录后可管理作品、活动和照片。</p>
+            <form class="admin-login-form" id="admin-login-form">
+              <label for="admin-email">家长邮箱</label>
+              <div class="admin-login-row">
+                <input id="admin-email" name="email" type="email" autocomplete="email" required placeholder="管理员邮箱" />
+                <button class="primary-button" type="submit">发送登录链接</button>
+              </div>
+            </form>
+            <form class="archive-editor" id="archive-editor" hidden>
+              <input type="hidden" name="id" />
+              <div class="editor-heading">
+                <h3 id="editor-title">添加一份成长记录</h3>
+                <button class="soft-button" id="new-entry-button" type="button">新建档案</button>
+              </div>
+              <div class="editor-fields">
+                <label>档案类型
+                  <select name="kind" required><option value="work">作品</option><option value="activity">活动</option></select>
+                </label>
+                <label>标题<input name="title" maxlength="100" required placeholder="给这份回忆起个名字" /></label>
+                <label>日期<input name="date" type="date" required /></label>
+                <label>结束日期<input name="ends_on" type="date" /></label>
+                <label class="editor-wide">地点（选填）<input name="location" maxlength="100" placeholder="例如：松雅湖小学" /></label>
+                <label class="editor-wide">一句话介绍<input name="subtitle" maxlength="180" placeholder="作品亮点或活动成绩" /></label>
+                <label class="editor-wide">详细介绍<textarea name="description" rows="4" maxlength="3000" placeholder="记录创作灵感、活动过程或想说的话"></textarea></label>
+                <label class="editor-wide">照片（最多 8 张，每张不超过 10 MB）<input name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple /></label>
+              </div>
+              <div class="editor-actions">
+                <button class="primary-button" type="submit">保存档案</button>
+                <button class="soft-button" id="cancel-edit-button" type="button">取消</button>
+                <button class="danger-button" id="delete-entry-button" type="button" hidden>删除档案</button>
+                <span id="editor-message" role="status" aria-live="polite"></span>
+              </div>
+            </form>
+            <div id="admin-import" class="admin-import" hidden>
+              <p>云端档案为空。导入首批作品和围棋活动照片。</p>
+              <button class="soft-button" id="import-seed-button" type="button">导入首批档案</button>
+            </div>
+            <div id="admin-record-list" class="admin-record-list" hidden></div>
+          </section>
+          <div class="context-archive-stats">
+            <div class="context-divider"></div>
+            <div class="context-subheading"><strong>档案收藏</strong><span>累计</span></div>
+            <p>作品 <b id="rail-work-count">1</b> 件</p>
+            <p>活动 <b id="rail-activity-count">1</b> 场</p>
+          </div>
+        </section>
+
+        <div class="context-footer"><span class="online-dot"></span><span id="cloud-status">本机成长记录</span></div>
+      </aside>
     </div>
     <dialog class="archive-dialog" id="archive-dialog" aria-labelledby="detail-title">
       <button class="dialog-close" id="detail-close" type="button" aria-label="返回档案列表">×</button>

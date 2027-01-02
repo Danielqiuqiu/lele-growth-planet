@@ -48,6 +48,7 @@
     entries: SEED_ENTRIES,
     selectedEntry: null,
   };
+  let lastGrowthStateKey = "";
 
   const byId = (id) => document.getElementById(id);
 
@@ -65,6 +66,28 @@
     const status = byId("admin-status");
     setText(status, message);
     status?.classList.toggle("error", isError);
+  }
+
+  function dispatchGrowthCloudState(error = null) {
+    const detail = {
+      client: state.client,
+      configured: isConfigured(),
+      connected: state.connected,
+      isAdmin: state.isAdmin,
+      error: error?.message || "",
+    };
+    const key = JSON.stringify([
+      detail.configured,
+      detail.connected,
+      detail.isAdmin,
+      state.session?.user?.id || "",
+      detail.error,
+    ]);
+    if (key === lastGrowthStateKey) return;
+    lastGrowthStateKey = key;
+    window.dispatchEvent(new CustomEvent("lele-cloud-state", {
+      detail,
+    }));
   }
 
   function escapeDate(date) {
@@ -204,6 +227,8 @@
     activityList.replaceChildren();
     const works = state.entries.filter((entry) => entry.kind === "work");
     const activities = state.entries.filter((entry) => entry.kind === "activity");
+    setText(byId("rail-work-count"), String(works.length));
+    setText(byId("rail-activity-count"), String(activities.length));
     if (works.length) works.forEach((entry) => workGrid.append(makeWorkCard(entry)));
     else workGrid.append(makeEmpty("还没有收藏作品", "登录家长管理台，添加第一份作品。"));
     if (activities.length) activities.forEach((entry) => activityList.append(makeActivityCard(entry)));
@@ -288,7 +313,7 @@
     const section = hash.startsWith("work/") ? "works"
       : hash.startsWith("activity/") ? "activities"
         : hash || "home";
-    document.querySelectorAll("[data-nav]").forEach((link) => {
+    document.querySelectorAll(".nav-link[data-nav]").forEach((link) => {
       link.classList.toggle("active", link.dataset.nav === section);
     });
   }
@@ -722,25 +747,34 @@
       renderAdminRecords();
       if (!isConfigured()) setAdminStatus("完成 Supabase 项目配置和数据库安全策略后，即可开启在线管理。");
       else setAdminStatus("登录后可管理公开展示的作品、活动和照片。");
+      dispatchGrowthCloudState();
       return;
     }
+    const sessionUserId = state.session.user.id;
     logout.hidden = false;
     loginForm.hidden = true;
-    if (!state.connected) return;
+    if (!state.connected) {
+      dispatchGrowthCloudState(new Error("Supabase 尚未连接。"));
+      return;
+    }
     try {
       const { data, error } = await state.client.rpc("is_archive_admin");
       if (error) throw error;
+      if (state.session?.user?.id !== sessionUserId) return;
       state.isAdmin = data === true;
       editor.hidden = !state.isAdmin;
       renderAdminRecords();
       if (state.isAdmin) setAdminStatus("已验证家长管理员身份，可以管理公开档案。");
       else setAdminStatus("当前账号不在管理员名单中。请用已配置的管理员邮箱登录。", true);
+      dispatchGrowthCloudState();
     } catch (error) {
+      if (state.session?.user?.id !== sessionUserId) return;
       state.isAdmin = false;
       editor.hidden = true;
       renderAdminRecords();
       console.error("验证管理员身份失败：", error);
       setAdminStatus(`管理员验证失败：${error.message || "请检查数据库策略。"}`, true);
+      dispatchGrowthCloudState(error);
     }
   }
 
@@ -750,6 +784,7 @@
       renderEntries();
       setArchiveStatus("正在展示首批档案。配置 Supabase 后，家长可登录并跨设备管理。");
       setAdminStatus("尚未配置 Supabase；当前显示的是公开展示用的首批档案。");
+      dispatchGrowthCloudState();
       return;
     }
     try {
@@ -767,21 +802,24 @@
       });
       await updateAdminState();
     } catch (error) {
+      state.connected = false;
+      state.isAdmin = false;
       state.loadFailed = true;
       state.entries = [];
       renderEntries();
       console.error("加载云端档案失败：", error);
       setArchiveStatus(`云端档案加载失败：${error.message || "请检查 Supabase 配置和网络。"}`, true);
       setAdminStatus(`Supabase 连接失败：${error.message || "请检查 Supabase 配置和网络。"}`, true);
+      dispatchGrowthCloudState(error);
     }
   }
 
   byId("admin-toggle").addEventListener("click", () => {
-    const panel = byId("admin-panel");
-    panel.hidden = !panel.hidden;
-    if (!panel.hidden) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    const page = location.hash === "#activities" ? "activities" : "works";
+    if (location.hash !== `#${page}`) location.hash = `#${page}`;
+    window.showWorkspacePage?.(page);
+    requestAnimationFrame(() => byId("admin-panel").scrollIntoView({ behavior: "smooth", block: "start" }));
   });
-  byId("admin-close").addEventListener("click", () => { byId("admin-panel").hidden = true; });
   byId("admin-login-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!state.connected) {
@@ -830,13 +868,6 @@
     if (event.key === "Escape" && byId("archive-dialog").open) closeDetail();
   });
   window.addEventListener("hashchange", syncRoute);
-  document.querySelectorAll("[data-nav]").forEach((link) => {
-    link.addEventListener("click", () => {
-      document.querySelectorAll("[data-nav]").forEach((item) => item.classList.remove("active"));
-      link.classList.add("active");
-    });
-  });
-
   const existingImages = document.createElement("div");
   existingImages.id = "existing-images";
   existingImages.className = "existing-images";
