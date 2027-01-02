@@ -6,11 +6,13 @@
     <meta name="theme-color" content="#f5f4f1" />
     <meta
       name="description"
-      content="乐乐的成长星球，记录每天的学习、兴趣和好习惯。"
+      content="乐乐的成长星球，记录每天的学习、兴趣、好习惯、作品和活动。"
     />
     <title>乐乐的成长星球</title>
     <link rel="stylesheet" href="./styles.css" />
+    <script src="./supabase-config.js" defer></script>
     <script src="./app.js" defer></script>
+    <script src="./archive.js" defer></script>
   </head>
   <body>
     <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -39,6 +41,12 @@
           <a class="nav-link" href="#habits" data-nav="habits">
             <span class="nav-icon">♡</span><span>习惯星球</span>
           </a>
+          <a class="nav-link" href="#works" data-nav="works">
+            <span class="nav-icon">✧</span><span>作品收藏</span>
+          </a>
+          <a class="nav-link" href="#activities" data-nav="activities">
+            <span class="nav-icon">◎</span><span>活动足迹</span>
+          </a>
         </nav>
 
         <div class="sidebar-spacer"></div>
@@ -64,7 +72,10 @@
             <span class="date-sun">☼</span>
             <span id="today-date">今天，准备好出发了吗？</span>
           </div>
-          <div class="topbar-note"><span class="online-dot"></span>专属成长空间</div>
+          <div class="topbar-actions">
+            <div class="topbar-note"><span class="online-dot"></span>专属成长空间</div>
+            <button class="admin-toggle" id="admin-toggle" type="button">家长管理</button>
+          </div>
         </header>
 
         <section class="welcome-card" aria-labelledby="welcome-title">
@@ -219,9 +230,109 @@
           </div>
         </section>
 
+        <section id="works" class="content-section archive-section">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">MADE BY LELE</span>
+              <h2>作品收藏 <span class="heading-sparkle">✦</span></h2>
+              <p>每一张画、每一个点子，都是成长的闪光瞬间。</p>
+            </div>
+            <span class="section-side-note"><span>✧</span> 慢慢长大的创意</span>
+          </div>
+          <p class="archive-status" id="archive-status" role="status" aria-live="polite"></p>
+          <div class="archive-intro glass-panel">
+            <span>✦</span>
+            <p>小小创作者的灵感收藏夹</p>
+            <span>从一笔一画开始，保存每一次认真创作。</span>
+          </div>
+          <div id="works-grid" class="works-grid" aria-live="polite"></div>
+        </section>
+
+        <section id="activities" class="content-section archive-section">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">LITTLE ADVENTURES</span>
+              <h2>活动足迹 <span class="heading-sparkle">✦</span></h2>
+              <p>每一次出发和挑战，都值得好好收藏。</p>
+            </div>
+            <span class="section-side-note"><span>◎</span> 勇敢去体验</span>
+          </div>
+          <div id="activities-list" class="activities-list" aria-live="polite"></div>
+        </section>
+
+        <section class="admin-panel glass-panel" id="admin-panel" hidden aria-labelledby="admin-heading">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">FAMILY ARCHIVE</span>
+              <h2 id="admin-heading">家长管理台</h2>
+              <p id="admin-status">登录后可管理公开展示的作品、活动和照片。</p>
+            </div>
+            <button class="soft-button" id="admin-close" type="button">收起</button>
+          </div>
+          <form class="admin-login-form" id="admin-login-form">
+            <label for="admin-email">家长邮箱</label>
+            <div class="admin-login-row">
+              <input id="admin-email" name="email" type="email" autocomplete="email" required placeholder="输入 Supabase 管理员邮箱" />
+              <button class="primary-button" type="submit">发送登录链接</button>
+              <button class="soft-button" id="admin-logout" type="button" hidden>退出登录</button>
+            </div>
+          </form>
+          <form class="archive-editor" id="archive-editor" hidden>
+            <input type="hidden" name="id" />
+            <div class="editor-heading">
+              <h3 id="editor-title">添加一份成长记录</h3>
+              <button class="soft-button" id="new-entry-button" type="button">新建档案</button>
+            </div>
+            <div class="editor-fields">
+              <label>档案类型
+                <select name="kind" required>
+                  <option value="work">作品</option>
+                  <option value="activity">活动</option>
+                </select>
+              </label>
+              <label>标题
+                <input name="title" maxlength="100" required placeholder="给这份回忆起个名字" />
+              </label>
+              <label>日期
+                <input name="date" type="date" required />
+              </label>
+              <label>结束日期（选填）
+                <input name="ends_on" type="date" />
+              </label>
+              <label>地点（选填）
+                <input name="location" maxlength="100" placeholder="例如：松雅湖小学" />
+              </label>
+              <label class="editor-wide">一句话介绍
+                <input name="subtitle" maxlength="180" placeholder="作品亮点或活动成绩" />
+              </label>
+              <label class="editor-wide">详细介绍
+                <textarea name="description" rows="4" maxlength="3000" placeholder="记录创作灵感、活动过程或想说的话"></textarea>
+              </label>
+              <label class="editor-wide">照片（最多 8 张，每张不超过 10 MB）
+                <input name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+              </label>
+            </div>
+            <div class="editor-actions">
+              <button class="primary-button" type="submit">保存档案</button>
+              <button class="soft-button" id="cancel-edit-button" type="button">取消</button>
+              <button class="danger-button" id="delete-entry-button" type="button" hidden>删除档案</button>
+              <span id="editor-message" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+          <div id="admin-import" class="admin-import" hidden>
+            <p>云端档案还是空的。导入页面上的国庆手绘和围棋活动照片，随后即可在线编辑。</p>
+            <button class="soft-button" id="import-seed-button" type="button">导入首批档案</button>
+          </div>
+          <div id="admin-record-list" class="admin-record-list" hidden></div>
+        </section>
+
         <footer class="page-footer"><span>✦</span> 乐乐的成长星球 <span class="footer-dot">·</span> 每一点进步，都值得庆祝。</footer>
       </main>
     </div>
+    <dialog class="archive-dialog" id="archive-dialog" aria-labelledby="detail-title">
+      <button class="dialog-close" id="detail-close" type="button" aria-label="返回档案列表">×</button>
+      <div id="detail-content"></div>
+    </dialog>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </body>
 </html>
